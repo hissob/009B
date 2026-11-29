@@ -73,7 +73,19 @@ select.ks{background:var(--c2);color:var(--t);border:1px solid var(--l);border-r
 .day{font-size:12px;color:var(--m);font-weight:800;margin:14px 0 2px;display:flex;justify-content:space-between}
 .note{font-size:12px;color:var(--m);margin-top:8px;line-height:1.5}
 .err{color:var(--bad);font-size:13px;margin-top:8px;min-height:18px}
-.hide{display:none!important}
+.hide{display:none!important}.oX{display:none!important}
+#fKuda,#fVyd,#fTip{flex-wrap:wrap}#fKuda button,#fVyd button{flex:0 0 calc((100% - 12px)/3);min-width:0}
+#fAct.pgm{display:block}#fAct .pgr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}#fAct .pgr button{padding:13px 6px;font-size:14px}
+#fAct .more{display:block;width:100%;margin-top:6px;padding:8px;font-size:12px;font-weight:700;border-style:dashed}#fAct .more.on{border-style:solid}
+#fAct .psub label{margin:10px 0 0}#fAct .psub .seg{margin-top:4px}#fAct .psub .seg button{flex:1 1 0}#fAct .psub .seg button.on{border-color:var(--b);color:var(--b);background:transparent}
+#oGrSeg{margin-top:6px}#oGrSeg button.on{border-color:var(--acc);color:var(--acc)}#pPerD summary{cursor:pointer;list-style:none}#pPerD[open] summary{margin-bottom:8px}
+.pdG{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.pdT{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:10px 12px;cursor:pointer}.pdT.on{border-color:var(--ok)}
+.pdT .k{font-size:11px;color:var(--m);font-weight:700}.pdT .v{font-size:21px;font-weight:800;margin-top:2px}.pdT .s{font-size:10.5px;color:var(--m);margin-top:2px}
+.pdB{display:flex;align-items:flex-end;gap:4px;height:106px;margin-top:8px}.pdC{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;cursor:pointer}
+.pdV{width:100%;border-radius:4px 4px 0 0;background:var(--ok);opacity:.55}.pdV.on{opacity:1}.pdV.r{background:var(--bad)}.pdC span{font-size:9px;color:var(--m);margin-top:3px}
+.pdD{padding:9px 0;border-bottom:1px solid var(--l);cursor:pointer}.pdD:last-child{border:0}.pdD .top{display:flex;justify-content:space-between;font-size:15px}
+.pdP{display:flex;gap:12px;font-size:11.5px;color:var(--m);margin-top:3px}.pdR{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pdR div{background:var(--c2);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:2px}
+.pdTag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:6px;background:rgba(54,208,125,.12);color:var(--ok);margin-left:6px;font-weight:700}.pdTag.u{background:rgba(74,158,255,.12);color:var(--b)}.pdTag.x{background:rgba(255,107,107,.12);color:var(--bad)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2a2f3a;border:1px solid var(--l);border-radius:12px;padding:10px 14px;opacity:0;transition:.18s;pointer-events:none;z-index:30;max-width:92%;text-align:center}
 .toast.on{opacity:1}.toast.bad{background:#3a1d20;color:#ffc2c2}
 .ban{background:rgba(74,158,255,.12);border:1px solid rgba(74,158,255,.4);color:#cfe4ff;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:600;margin-bottom:8px}
@@ -159,6 +171,7 @@ select.ks{background:var(--c2);color:var(--t);border:1px solid var(--l);border-r
 .pkOt{margin-top:12px;padding:14px;border-radius:16px;border:1.5px solid rgba(248,113,113,.5);color:var(--bad);text-align:center;font-weight:800;cursor:pointer}
 .pkDe{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:16px}.pkDe button{padding:15px;border-radius:16px;border:none;font-weight:800;font-size:15px;cursor:pointer;background:var(--c2);color:var(--t)}.pkDe button.da{background:var(--acc);color:#111}
 .pkHd{display:none!important}.pkT{font-size:16px;font-weight:800;margin-bottom:8px}
+.skrP textarea,.skrP select{width:100%;box-sizing:border-box;background:var(--c);color:var(--t);border:1px solid var(--l);border-radius:10px;padding:9px 10px;font-size:15px}.skrP textarea{resize:vertical;line-height:1.35}
 .pchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.pchips button{border:1px solid var(--l);background:var(--c);color:var(--t);border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;cursor:pointer}
 .pchips button.on{background:var(--acc);border-color:var(--acc);color:#111}.pgrp{border-left:3px solid var(--acc);padding-left:10px;margin-top:6px}
 #e_it .row,#ppIt .row{flex-wrap:wrap}#e_it .n,#ppIt .n{white-space:normal;overflow-wrap:anywhere;min-width:0;text-align:right}.sheet{overflow-x:hidden}
@@ -264,7 +277,8 @@ details.card summary{cursor:pointer;list-style:none}
 
   <!-- ОТЧЁТ -->
   <div id="tOtchet" class="hide">
-    <div class="seg sm" id="oSeg" style="margin-top:0"><button data-o="sost" class="on">Баланс</button><button data-o="gruppa">Группа</button><button data-o="dni">Сверка</button><button data-o="vyg">Выгрузка</button><button data-o="lyudi">Люди</button><button data-o="pribyl">Прибыль</button></div>
+    <div class="seg sm" id="oSeg" style="margin-top:0"><button data-o="pribyl">Прибыль</button><button data-o="sost" class="on">Баланс</button><button data-o="lyudi">Люди</button><button data-o="grp">Группа</button><button data-o="gruppa" class="oX">Как в группе</button><button data-o="dni" class="oX">Сверка</button><button data-o="vyg" class="oX">Выгрузка</button></div>
+    <div class="seg sm hide" id="oGrSeg"><button data-o="vyg">Выгрузка · скрины</button><button data-o="dni">Сверка по дням</button><button data-o="gruppa">Отчёт как в группе</button></div>
     <div id="oProv"></div>
     <div id="oSost"></div>
     <div id="oVyg" class="hide"></div>
@@ -272,10 +286,13 @@ details.card summary{cursor:pointer;list-style:none}
     <div id="oDni" class="hide"></div>
     <div id="oLyudi" class="hide"><input id="oPoisk" placeholder="Поиск по имени" style="margin-top:10px"><div id="oLyudiS"></div><div id="oIst"></div></div>
     <div id="oPribyl" class="hide">
+      <div id="oDniP"></div>
+      <details class="card" id="pPerD"><summary><b>Периоды и срез</b> <span class="mu">· откуда прибыль, закрыть период</span></summary>
       <div id="oPer"></div>
       <div class="seg sm" id="pPer"><button data-p="sr">По периодам</button><button data-p="per">Свои даты</button></div>
       <div class="two eq hide" id="pDatW"><div><label>С</label><input id="pOt" type="date"></div><div><label>По</label><input id="pDo" type="date"></div></div>
       <div id="oPribylS"></div>
+      </details>
     </div>
   </div>
 
@@ -299,7 +316,7 @@ details.card summary{cursor:pointer;list-style:none}
 
 <script>
 'use strict';
-const ВЕРСИЯ = '2.1.3';
+const ВЕРСИЯ = '2.1.4';
 const SB = 'https://lyxxbonoycdsulralmfg.supabase.co';
 const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx5eHhib25veWNkc3VscmFsbWZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgxNzcyNTAsImV4cCI6MjEwMzc1MzI1MH0.bHKwEj7z94RKlPGGFGn6vB6W3Nlu99-psz9wvFefRis';
 const $ = id => document.getElementById(id);
@@ -504,8 +521,8 @@ async function нзСписок() {
   box.classList.toggle('hide', !сп.length); if (!сп.length) return;
   const v = ВАЛ[сп[0].val], д = сп[0].val === 'RUB' ? 0 : 2;
   const занести = сп.filter(x => x.ostalos > 0).reduce((a, x) => a + Number(x.ostalos), 0), выдать = сп.filter(x => x.ostalos < 0).reduce((a, x) => a - Number(x.ostalos), 0);
-  box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b style="font-size:13px">${ОТДЕЛ === 'moskva' ? '⏳ Не занесено · к выдаче' : '📤 К выдаче'}</b>
-      <b class="n">${выдать ? `<span class="r">${ОТДЕЛ === 'moskva' ? 'выдать' : 'выдайте'} ${ф(выдать, д)} ${v}</span>` : ''}${занести && выдать ? ' · ' : ''}${занести ? `<span class="p">занести ${ф(занести, д)} ${v}</span>` : ''}</b></div>
+  box.innerHTML = `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 8px"><b style="font-size:13px;white-space:nowrap">${ОТДЕЛ === 'moskva' ? '⏳ Не занесено · к выдаче' : '📤 К выдаче'}</b>
+      <b class="n" style="margin-left:auto;text-align:right">${выдать ? `<span class="r">${ОТДЕЛ === 'moskva' ? 'выдать' : 'выдайте'} ${ф(выдать, д)} ${v}</span>` : ''}${занести && выдать ? ' · ' : ''}${занести ? `<span class="p">занести ${ф(занести, д)} ${v}</span>` : ''}</b></div>
     ${сп.map(x => { const о = Number(x.ostalos), вх = о > 0;
       return `<div class="zr"><div style="display:flex;justify-content:space-between;gap:8px"><span><b>${esc(основа(x.komu || x.imya || ((x.note || '').match(/^📤\s*([^·]+)/) || [])[1]?.trim() || 'Без имени'))}</b> <span class="mu">№${x.id} · ${деньРус(мскДень(x.at))} ${мскВремя(x.at)}${x.otdel_zapisi && x.otdel_zapisi !== x.otdel ? ' · принял ' + esc(ИЗ_ГОРОДА[x.otdel_zapisi] || x.otdel_zapisi) : ''}</span></span>
           <b class="n ${вх ? 'p' : 'r'}">${вх ? 'занести' : ОТДЕЛ === 'moskva' ? 'выдать' : 'выдайте'} ${ф(Math.abs(о), д)} ${v}</b></div>
@@ -542,10 +559,10 @@ function рубПлашка() {
   const курсОб = мыЛ.length ? мыЛ.reduce((a, x) => a + x.rub, 0) / мыЛ.reduce((a, x) => a + (x.usd || 0), 0) : 0;
   // курс наших рублей: стоимость рублей, что останутся после всех рублёвых долгов (по партиям)
   const рубКассы = (СВОД.kassy || []).filter(k => k.val === 'RUB'), книга = рубКассы.reduce((a, k) => a + k.usd, 0) - кл.reduce((a, x) => a + (x.usd || 0), 0);
-  const курсНаш = Math.abs(р.nashih) >= 1 && Math.abs(книга) >= 0.01 ? р.nashih / книга : 0;
+  const курсНаш = ФИФО_К || 0;                                   // 2.1.4: был «рубли / их доллары по записям» — давал ерунду (−316)
   const строка = (подп, сумма, кл2, доп) => `<div class="row" style="padding:6px 0"><span>${подп}</span><span class="n ${кл2 || ''}">${сумма}${доп ? ` <span class="mu" style="font-weight:600">${доп}</span>` : ''}</span></div>`;
   const итог = (подп, v, курс) => v >= 0
-    ? `<div class="rpi ok"><div class="k">${подп}</div><div class="s">свободно</div><div class="v">${ф(v)} ₽</div>${курс ? `<div class="mu">ср. курс наших ${ф(курс, 2)}</div>` : ''}</div>`
+    ? `<div class="rpi ok"><div class="k">${подп}</div><div class="s">свободно</div><div class="v">${ф(v)} ₽</div>${курс ? `<div class="mu">рубли стоят по ФИФО ${ф(курс, 2)}</div>` : ''}</div>`
     : `<div class="rpi bad"><div class="k">${подп}</div><div class="s">не хватает</div><div class="v">${ф(-v)} ₽</div><div class="mu">купить, чтобы закрыть заявки</div></div>`;
   $('rPl').innerHTML = `<div style="display:flex;justify-content:space-between"><b style="font-size:13px">Рубли Москвы</b><span class="mu">${РУБ_СП ? 'скрыть ▴' : 'кто · ▾'}</span></div>
     ${строка('В кассе и на карте', фз(есть - нз).replace(/^\+/, '') + ' ₽')}
@@ -561,6 +578,7 @@ $('rPl').onclick = () => { РУБ_СП = !РУБ_СП; рубПлашка(); };
 const ПРЕСЕТЫ = {
   moskva: [
     { id: 'oldim_t', w: 1, т: 'Олдим ₽ → выдать $ в Ташкенте', п: 'клиент дал рубли, в Ташкенте получит доллары', к: 'Касса Москва', тип: 1, выд: 'tashkent' },
+    { id: 'oldim_s', т: 'Олдим ₽ → выдать $ в Стамбуле', п: 'клиент дал рубли, в Стамбуле получит доллары', к: 'Касса Москва', тип: 1, выд: 'stambul' },
     { id: 'oldim', т: 'Олдим ₽', п: 'взяли рубли · клиент в $', к: 'Касса Москва', тип: 1, вд: 'USD' },
     { id: 'berdim', т: 'Бердим ₽', п: 'отдали рубли · клиент в $', к: 'Касса Москва', тип: -1, вд: 'USD' },
     { id: 'kupili', т: 'Купили $', п: 'рубли → доллары Москвы', к: 'Касса Москва', тип: 0, куда: 'Касса Москва $' },
@@ -2317,6 +2335,9 @@ const ГР = (() => {
         if (ч !== null && Math.abs(ч) < 20 && ч !== 1 && сумма >= 1e6) р.спорно = 'рубли или доллары?'; }
       р.тезер = /тезер|tezer|tezor/i.test(р.имя); р.стамбул = /стамбул|stambul|istanbul/i.test(р.имя); р.купили = /сотиб\s*олд/i.test(р.имя); р.карта = /карт/i.test(т); р.толов = /толов|тулов/i.test(р.имя);
       if (!р.знак) р.спорно = 'нет знака + или −';
+      // 2.1.4: строки «−6000 Руб расход» / «−25.000 Расход» — расход этой же оплаты: рубли складываются, курс считается от суммы
+      const рс = р.доп.map(x => x.trim()).filter(Boolean).map(x => x.match(/^[-−–]\s*(\d[\d.\s]*?)\s*(?:руб\.?|₽|р\.?)?\s*расход\S*\s*$/i));
+      if (р.знак < 0 && р.вал === 'RUB' && рс.length && рс.every(Boolean)) { р.расход = рс.reduce((a, m) => a + числоГр(m[1]), 0); р.доп = []; }
       return Object.assign(б, р);
     }
     const g = п.match(/^(.*?)\s*([+\-−–])\s*(\d[\d.]*)(?:\s*\/\s*([\d.,]+))?\s*(.*)$/);
@@ -2334,7 +2355,7 @@ const ГР = (() => {
   const знакОк = (c, s) => !c.знак || Math.sign(s.summa) === c.знак;
   const транзит = n => /^К выдаче|^Не занесено/i.test(n);
   function строкаПодходит(c, s) {
-    if (!близко(s.summa, c.сумма)) return false;
+    if (!близко(s.summa, c.сумма) && !(c.расход && близко(s.summa, c.сумма + c.расход))) return false;
     if (c.вид === 'мск') {
       if (c.спорно && /рубли/.test(c.спорно)) return s.vid === 'kassa' && !транзит(s.schet);
       if (c.вал === 'RUB') return s.val === 'RUB' && s.vid === 'kassa' && знакОк(c, s);
@@ -2450,6 +2471,24 @@ function грЗаявка(c, имя, кв) {
 function грПредложить(c) {
   if (c.спорно) return { вручную: c.спорно };
   const и = грИмя(c), имя = и.имя, В = [];
+  if (c.вид === 'мск' && c.вал === 'RUB' && c.курс && c.знак < 0 && (c.расход || c.толов) && !c.оплРазобр) {   // 2.1.4: оплата за клиента (+ расход)
+    const род = c.reply && ГР_СП.find(x => x.id === c.reply && x.вид === 'тшк' && x.знак > 0 && x.сумма);
+    const всего = c.сумма + (c.расход || 0), рТ = c.расход ? ` · вместе с расходом ${ф(c.расход)} ₽` : '';
+    if (род) {
+      const зз = (род.zapisi || []).map(id => ГРС.zapisi.find(z => z.id === id)).filter(Boolean);
+      const заяв = зз.find(z => (z.stroki || []).some(s => s.schet === 'Не занесено' && s.summa < 0) && !ГРС.zapisi.some(x => x.k_zapisi === z.id && x.status === 'живая'));
+      if (заяв) { const нз = заяв.stroki.find(s => s.schet === 'Не занесено'), руб = Math.abs(нз.summa), usd = Math.abs(нз.usd || руб / нз.kurs), к = Math.round(всего / usd * 1e6) / 1e6, касса = грКасса(c);
+        return { ясно: true, варианты: [{ к: 'oplZ', т: `Москва оплатила по заявке №${заяв.id} · ${ф(всего)} ₽`, п: `${ф(usd, 2)} $ клиента · фактический курс ${ф(к, 4)}${рТ}`,
+          выдалДоп: { p_id: заяв.id, p_iz: 'Не занесено', p_kuda: касса, p_summa: руб, всего, kurs0: нз.kurs, kurs: к } }] }; }
+      const ч = зз.flatMap(z => z.stroki || []).find(s => s.vid === 'chelovek');
+      const имяК = ч ? ч.schet : (грТочно(род) || (!грИмя(род).новое && грИмя(род).имя));
+      if (имяК) { const usd = род.сумма, к = Math.round(всего / usd * 1e6) / 1e6, касса = грКасса(c);
+        return { ясно: true, варианты: [{ к: 'oplK', т: `Москва оплатила за ${имяК} · ${ф(всего)} ₽`, п: `с его счёта −${ф(usd, 2)} $ (сколько он дал в Ташкенте) · фактический курс ${ф(к, 4)}${рТ}`,
+          p: { tip: 'rashod', otdel: 'moskva', komu: имяК, note: c.tekst.replace(/\n/g, ' '), stroki: [{ schet: касса, summa: -всего, kurs: к }, { schet: имяК, summa: -usd }] } }] }; }
+      if (['ясно', 'выбрать'].includes(род.гр)) return { ясно: true, послеЗаявки: род.id, варианты: [{ к: 'oplW', т: `Москва оплатила · ${ф(всего)} ₽`, п: `запишется сразу после «${род.tekst.split('\n')[0].slice(0, 28)}»${рТ}`, ждёт: род.id }] };
+    }
+    if (c.расход) { const c2 = Object.assign({}, c, { сумма: всего, оплРазобр: true, толов: false }); return грПредложить(c2); }   // без ответа: обычная выдача рублей, но на сумму с расходом
+  }
   if (c.вид === 'мск' && c.вал === 'RUB' && c.курс) {
     const касса = грКасса(c);   // 2.1.1: наличные или карта
     if (c.знак < 0) { const отв = ГР_СП.find(x => x.reply === c.id && грПара(c, x, x.id)); if (отв) return { впаре: отв.id }; }
@@ -2534,14 +2573,14 @@ function грПредложить(c) {
 // суммы привязанных записей всё ещё сходятся с сообщением?
 function грСходится(c, зз) {
   const стр = зз.flatMap(z => z.stroki || []), сп = Object.assign({}, c);
-  if (стр.some(s => Math.abs(Math.abs(s.summa) - c.сумма) < 0.5)) return true;
+  if (стр.some(s => Math.abs(Math.abs(s.summa) - c.сумма) < 0.5 || (c.расход && Math.abs(Math.abs(s.summa) - c.сумма - c.расход) < 0.5))) return true;
   const руб = стр.filter(s => s.val === 'RUB' && s.vid === 'kassa').reduce((a, s) => a + Math.abs(s.summa), 0);
   return c.вал === 'RUB' && Math.abs(руб - c.сумма) < 0.5;
 }
 function грДругаяСумма(c, занято) {
   const и = ГР.похоже, мск = c.вид === 'мск';
   const подх = ГРС.zapisi.filter(z => z.status === 'живая' && !занято.has(z.id) && new Date(z.at) > new Date(ГРС.granica)
-    && Math.abs(new Date(z.at) - new Date(c.at)) < 3 * 864e5
+    && Math.abs(new Date(z.at) - new Date(c.at)) < 864e5
     && (z.stroki || []).some(s => s.vid === 'kassa' && (мск ? /Москва|Карта/.test(s.schet) : /Ташкент/.test(s.schet)) && Math.sign(s.summa) === c.знак && !близко2(s.summa, c.сумма))
     && и(c.имя, [z.komu, z.note, ...(z.stroki || []).filter(s => s.vid === 'chelovek').map(s => s.schet)].filter(Boolean).join(' ')));
   return подх.sort((a, b) => Math.abs(new Date(a.at) - new Date(c.at)) - Math.abs(new Date(b.at) - new Date(c.at)))[0] || null;
@@ -2551,6 +2590,10 @@ const строкаГр = (c, s) => Math.abs(Math.abs(s.summa) - c.сумма) < 
 function грРазобрать() {
   const с = ГРС, поId = Object.fromEntries(с.zapisi.map(z => [z.id, z]));
   ГР_СП = с.soobsh.map(m => Object.assign(ГР.разбор({ id: m.id, at: m.at, ot: m.ot, text: m.tekst, reply: m.reply, izm: m.izm }), { status: m.status, udaleno: m.udaleno, tekst0: m.tekst0, zapisi: m.zapisi || [] }));
+  if (ГР_СКР.length) { const реал = ГР_СП.slice(); const было = ГР_СКР.length;
+    ГР_СКР = ГР_СКР.filter(m => !реал.some(c => c.ot === m.ot && скрПодпись(c.tekst) === скрПодпись(m.tekst) && Math.abs(new Date(c.at) - new Date(m.at)) < 5 * 60e3));   // пришла выгрузка — скрин больше не нужен
+    if (ГР_СКР.length !== было) скрСохр();
+    ГР_СКР.forEach(m => ГР_СП.push(Object.assign(ГР.разбор({ id: m.id, at: m.at, ot: m.ot, text: m.tekst, reply: m.reply }), { status: 'novoe', zapisi: [], скрин: true }))); }
   const оп = ГР_СП.filter(c => ['мск', 'тшк', 'стб'].includes(c.вид));
   const связи = оп.filter(c => c.status === 'svyazano').flatMap(c => c.zapisi.map(z => ({ msg: c.id, zapis: z })));
   const новые = оп.filter(c => c.status === 'novoe' && !c.udaleno);
@@ -2566,16 +2609,19 @@ function грРазобрать() {
       return c.гр = c.беда ? 'беда' : 'сверено'; }
     if (c.udaleno) return c.гр = 'нет';
     const н = найд[c.id];
-    if (н && !н.было) { н.записи.forEach(id => занятоЗ.add(id)); c.найдено = н; return c.гр = н.уверен ? 'найдено' : 'похоже'; }
-    const др = c.знак && грДругаяСумма(c, занятоЗ); if (др) { c.другая = др; занятоЗ.add(др.id); return c.гр = 'другая'; }
+    if (н && !н.было) { н.записи.forEach(id => занятоЗ.add(id)); c.найдено = н; if (c.скрин) return c.гр = 'скрЕсть'; return c.гр = н.уверен ? 'найдено' : 'похоже'; }
+    const др = c.знак && !c.скрин && грДругаяСумма(c, занятоЗ); if (др) { c.другая = др; занятоЗ.add(др.id); return c.гр = 'другая'; }
     c.пред = грПредложить(c); c.гр = c.пред.впаре ? 'впаре' : c.пред.вручную ? 'вручную' : (c.пред.ясно || ГР_ВЫБР[c.id]) ? 'ясно' : 'выбрать';
   });
   оп.filter(c => c.вид === 'стб' && c.гр === 'вручную' && c.reply).forEach(c => { c.пред = грПредложить(c); c.гр = c.пред.вручную ? 'вручную' : 'ясно'; });
   оп.filter(c => c.гр === 'выбрать' && c.вид === 'тшк' && c.знак < 0 && c.reply).forEach(c => { c.пред = грПредложить(c); c.гр = c.пред.вручную ? 'вручную' : c.пред.ясно ? 'ясно' : 'выбрать'; });
   ГР_СП.filter(c => c.вид === 'непонятно' && c.status === 'novoe' && !c.udaleno).forEach(c => { c.гр = 'вручную'; c.пред = { вручную: 'не понял сообщение' }; });
   const занято = new Set([...связи.map(l => l.zapis), ...Object.values(найд).flatMap(x => x.записи)]);
+  // 2.1.4: старый способ — оплата и «Расход» отдельными записями: расход из той же строки сообщения не считаем «нет в группе»
+  const расх = ГР_СП.filter(c => c.расход).map(c => ({ сум: c.расход, t: new Date(c.at).getTime() }));
+  const этоРасход = z => { const к = (z.stroki || []).filter(s => s.vid === 'kassa'); return к.length === 1 && к[0].val === 'RUB' && к[0].summa < 0 && расх.some(r => Math.abs(Math.abs(к[0].summa) - r.сум) < 0.5 && Math.abs(new Date(z.at) - r.t) < 2 * 864e5); };
   const бок = new Set((с.bez_ok || []).map(Number));   // 2.1.3: «в порядке» запоминается в базе — после обновления не вылезает
-  ГРС.безСооб = с.zapisi.filter(z => z.status === 'живая' && new Date(z.at) > new Date(с.granica) && !занято.has(z.id) && !z.k_zapisi_авто && !бок.has(Number(z.id))
+  ГРС.безСооб = с.zapisi.filter(z => z.status === 'живая' && new Date(z.at) > new Date(с.granica) && !занято.has(z.id) && !z.k_zapisi_авто && !бок.has(Number(z.id)) && !этоРасход(z)
     && (z.stroki || []).some(s => (счёт(s.schet) || {}).vid === 'kassa'));   // 2.1.3: без движения кассы («в прибыль», «остаток списан») — не спрашиваем
 }
 async function выгрузка(тихо) {
@@ -2590,6 +2636,8 @@ function грРис() {
   const шапка = `<div class="card"><b>Выгрузка группы</b> <span class="mu">· Telegram на компьютере → группа → ⋮ → Экспорт истории чата → JSON</span>
       <label class="drop" for="grF">${с.length ? `в программе ${с.length} сообщ. · ${деньРус(мскДень(с[0].at))}–${деньРус(мскДень(с[с.length - 1].at))}` : 'пока ничего не загружено'}<br><b>выбрать result.json</b></label>
       <input id="grF" type="file" accept=".json,application/json" class="hide">
+      <label class="drop" for="grScr" style="margin-top:8px">📷 <b>Скриншоты из Telegram</b><br><span class="mu">с телефона · можно несколько · сверка — выгрузкой раз в неделю</span></label>
+      <input id="grScr" type="file" accept="image/*" multiple class="hide">
       <div class="mu" style="margin-top:8px">${гран ? 'Ведём по группе с последнего среза · ' + грВремя(ГРС.granica) + '. Что было раньше — не трогаем.' : `<span class="y">Срезов нет.</span> С какого дня вести по группе? <input id="grG" type="date" style="width:auto;display:inline-block;padding:4px 8px"> <span class="lnk" onclick="грГраница()">сохранить</span>`}</div></div>`;
   const з = ГР_ЗАГР, итогЗ = !з ? '' : з.идёт ? `<div class="card hint" style="font-size:14px">⏳ Загружаю «${esc(з.файл)}» · ${з.n} сообщ…</div>`
     : з.ошибка ? `<div class="pred2">✗ Не загрузилось: ${esc(з.ошибка)}</div>`
@@ -2598,7 +2646,7 @@ function грРис() {
         <div class="kgrid four" style="margin:8px 0 0"><div class="kb"><div class="k">Новых</div><div class="v p">${з.новых}</div></div><div class="kb"><div class="k">Уже были</div><div class="v">${Math.max(0, з.было)}</div></div>
         <div class="kb ${з.изм ? 'sig' : ''}"><div class="k">Изменены</div><div class="v">${з.изм}</div></div><div class="kb ${з.уд ? 'sig' : ''}"><div class="k">Удалены</div><div class="v">${з.уд}</div></div></div>
         ${з.новых === 0 && !з.изм && !з.уд ? '<div class="p" style="margin-top:6px;font-weight:700">✓ Всё уже было загружено — нового нет</div>' : ''}${з.раньше ? `<div class="mu" style="margin-top:4px;font-size:12px">${з.раньше} сообщ. до среза ${грВремя(ГРС.granica)} — уже сверены, не трогаем</div>` : ''}</div>`;
-  if (!с.length) { box.innerHTML = шапка + итогЗ; грФайл(); return; }
+  if (!с.length) { box.innerHTML = шапка + итогЗ + скрПанель(); грФайл(); return; }
   const плитка = (ф_, т, ч, кл) => `<button class="kb ${ГР_Ф === ф_ ? 'on' : ''} ${кл && ч ? 'sig' : ''}" onclick="ГР_Ф='${ф_}';грРис()"><div class="k">${т}</div><div class="v">${ч}</div></button>`;
   const нБез = ГРС.безСооб.length;
   let тело = '';
@@ -2614,7 +2662,7 @@ function грРис() {
         <div class="acts"><span class="lbtn" onclick="правка(${z.id})">открыть</span><span class="lbtn" onclick="грБезОк(${z.id})">в порядке</span></div></div>`).join('') || '<div class="mu" style="padding:12px">пусто</div>');
   else тело = с.filter(c => c.гр === 'нет').map(грКарта).join('') || '<div class="mu" style="padding:12px">пусто</div>';
   const люди = `<datalist id="грЛюди">${ГРС.scheta.filter(s => s.vid === 'chelovek' && s.val !== 'RUB').map(s => `<option value="${esc(s.name)}">`).join('')}</datalist>`;
-  box.innerHTML = шапка + итогЗ + люди + `<div class="kgrid four">${плитка('delo', 'Разобрать', дело.length, 1)}${плитка('ok', 'Сверено', n('сверено'))}${плитка('bez', 'Нет в группе', нБез, 1)}${плитка('net', 'Не запись', n('нет'))}</div>` + тело;
+  box.innerHTML = шапка + итогЗ + скрПанель() + люди + `<div class="kgrid four">${плитка('delo', 'Разобрать', дело.length, 1)}${плитка('ok', 'Сверено', n('сверено'))}${плитка('bez', 'Нет в группе', нБез, 1)}${плитка('net', 'Не запись', n('нет'))}</div>` + тело;
   грФайл();
 }
 const ГР_МЕТКА = { выбрано: ['gr', 'выбрано ✓'], другая: ['rd', 'сумма другая'], беда: ['rd', ''], найдено: ['gr', 'запись найдена'], похоже: ['yl', 'похоже на запись'], ясно: ['vi', 'ясно'], выбрать: ['yl', 'выбрать'], вручную: ['yl', 'запиши сам'], сверено: ['gr', 'сверено'], нет: ['', 'не запись'] };
@@ -2645,10 +2693,11 @@ function грКарта(c) {
   else if (c.гр === 'вручную') низ = `<div class="mu y" style="margin-top:6px">${esc(c.пред.вручную)} — после записи свяжется само при следующей сверке</div>
       <div class="acts"><span class="lbtn" onclick="грРешить(${c.id},'ne_zapis')">не запись</span></div>`;
   else низ = `<div class="acts"><span class="lbtn" onclick="грРешить(${c.id},'novoe')">вернуть</span></div>`;
-  return `<div class="card grk"><div class="top"><span class="mu">${esc(c.ot)} · ${грВремя(c.at)}${род ? ' · ответ на «' + esc(род.tekst.split('\n')[0].slice(0, 22)) + '»' : ''}${c.izm ? ' · изм.' : ''}${ГР_ЗАГР && ГР_ЗАГР.новыеId && ГР_ЗАГР.новыеId.has(c.id) ? ' · <b class="p">новое</b>' : ''}</span>${м[1] ? `<span class="tag ${м[0]}">${м[1]}</span>` : ''}</div>
+  return `<div class="card grk"><div class="top"><span class="mu">${esc(c.ot)} · ${грВремя(c.at)}${род ? ' · ответ на «' + esc(род.tekst.split('\n')[0].slice(0, 22)) + '»' : ''}${c.izm ? ' · изм.' : ''}${c.скрин ? ` · <b class="p">📷 скрин</b> <span class="lbtn" onclick="скрУбрать(${c.id})">убрать</span>` : ''}${ГР_ЗАГР && ГР_ЗАГР.новыеId && ГР_ЗАГР.новыеId.has(c.id) ? ' · <b class="p">новое</b>' : ''}</span>${м[1] ? `<span class="tag ${м[0]}">${м[1]}</span>` : ''}</div>
       <div class="msg">${esc(c.tekst).replace(/\n/g, '<br>')}</div>${низ}</div>`;
 }
-function грФайл() { const f = $('grF'); if (!f) return; f.onchange = async () => { const файл = f.files[0]; if (!файл) return;
+function грФайл() { const fs = $('grScr'); if (fs) fs.onchange = () => грСкрины([...fs.files]);
+  const f = $('grF'); if (!f) return; f.onchange = async () => { const файл = f.files[0]; if (!файл) return;
   let d; try { d = JSON.parse(await файл.text()); } catch (e) { return тост('Это не выгрузка Telegram в JSON', true); }
   const сп = (d.messages || []).filter(m => m.type === 'message').map(m => { const c = ГР.разбор(m); return { id: c.id, at: c.at, ot: c.ot, tekst: c.tekst, reply: c.reply, izm: c.izm }; });
   if (!сп.length) return тост('В файле нет сообщений', true);
@@ -2659,6 +2708,147 @@ function грФайл() { const f = $('grF'); if (!f) return; f.onchange = async
   ГР_ЗАГР = Object.assign(ГР_ЗАГР, { идёт: false, когда: Date.now(), новых: r.novyh, изм: r.izmeneno, уд: r.udaleno, раньше, было: сп.length - раньше - r.novyh });
   ГР_ЗАГР.новыеId = new Set(сп.filter(x => !ГР_СП.some(y => y.id === x.id)).map(x => x.id));
   тост(`Загружено: новых ${r.novyh}`); ГР_Ф = 'delo'; await выгрузка(true); }; }
+
+// ════ 2.1.4 · СКРИНШОТЫ: распознать текст прямо в телефоне (Tesseract), проверить глазами, дальше — как выгрузка ════
+let ГР_СКР = [], ГР_СКРП = null, ТЕСС = null;
+try { ГР_СКР = JSON.parse(localStorage.getItem('b9_scr') || '[]'); } catch (e) { ГР_СКР = []; }
+const скрСохр = () => { try { localStorage.setItem('b9_scr', JSON.stringify(ГР_СКР)); } catch (e) {} };
+// разбор текста со скриншота Telegram (телефон): блоки «отправитель [цитата] текст [время]»
+function скрРазбор(txt) {
+  const МЕС = { янв: 1, фев: 2, мар: 3, апр: 4, мая: 5, май: 5, июн: 6, июл: 7, авг: 8, сен: 9, окт: 10, ноя: 11, дек: 12 };
+  const СУМ = /[+\-−–=]\s*\d[\d.,]*/;
+  const кто = s => { s = s.replace(/^[^A-Za-zА-Яа-яЁё]+/, '').trim(); if (СУМ.test(s)) return null;
+    if (/^(бахром|bahrom|baxrom|baxpom|бахpом)\b|ака\s*москва|aka\s*москва|mockea|москва[:.]?$/i.test(s)) return 'Бахром ака Москва';
+    if (/^(qora|кора|q0ra|оога|qorabotir)|botir|ботир|вог$|войг/i.test(s)) return 'Qora Botir';
+    if (/^[uиЧч]$/i.test(s)) return 'u'; if (/^benzima/i.test(s)) return 'Benzima'; return null; };
+  const ВР = { з: '3', З: '3', о: '0', О: '0', o: '0', O: '0', в: '8', В: '8', б: '6', ч: '4', l: '1', I: '1', '|': '1', s: '5', S: '5', g: '9', q: '9', д: '4', э: '3', Э: '3', ',': ':', '.': ':', ';': ':', '-': ':', '–': ':' };
+  const времяИз = tok => { const м = tok.replace(/^[›»‚„"'\/\\(|]+|[›»‚„"'\/\\)|]+$/g, '').split('').map(ch => ВР[ch] || ch).join('').match(/^(\d{1,2}):?(\d{2})$/);
+    if (!м) return null; const ч = +м[1], мин = +м[2]; return ч < 24 && мин < 60 ? String(ч).padStart(2, '0') + ':' + м[2] : null; };
+  const времяли = tok => tok.length <= 8 && !/\d[.,]\d{3}/.test(tok) && !/^[+\-−–]?\d+$/.test(tok) && (/[\d:]/.test(tok) || /[,.;„»›‚]/.test(tok)) && (tok.match(/[A-Za-zА-Яа-яЁё]/g) || []).length <= (/:/.test(tok) ? 3 : 2);
+  const формат = l => { l = (l || '').trim(); if (/^[+\-−–=]\s*\d/.test(l) && /stambul|istanbul|стамбулда/i.test(l) && !/\//.test(l.split(' ')[0])) return 'u';
+    if (/^[+\-−–=]\s*\d[\d.,\s]*\//.test(l)) return 'Бахром ака Москва';
+    if (/^[A-Za-z][A-Za-z'’ ]{1,30}\s*[+\-−–=]\s*\d/.test(l)) return 'Qora Botir'; return null; };
+  const стр = txt.split('\n').map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const out = []; let дата = null, блок = [];
+  const закрыть = (время, сомн) => { if (!блок.length) return;
+    let i = 0, от = null, цит = null, цитОт = null;
+    if (кто(блок[0])) { от = кто(блок[0]); i = 1; }
+    if (блок[i] && кто(блок[i]) && блок.length > i + 2) { цитОт = кто(блок[i]); цит = блок[i + 1]; i += 2; }
+    else if (блок[i] && кто(блок[i])) i += 1;
+    let ст = блок.slice(i).map(x => x.replace(/(\s+[—\-–|\\\/.,:;"'»›‚„]+)+$/, '').trim()).filter(Boolean);
+    if (!цит && ст.length >= 2 && формат(ст[0]) && формат(ст[1]) && формат(ст[0]) !== формат(ст[1])) { цит = ст[0]; цитОт = формат(ст[0]); ст = ст.slice(1); }   // цитата без имени
+    if (формат(ст[0])) от = формат(ст[0]);                       // отправителя видно по самой записи
+    const текст = ст.join('\n').replace(/^=/, '-').replace(/\s=\s*(?=\d)/g, ' - ').trim();
+    if (текст && СУМ.test(текст)) out.push({ ot: от, tekst: текст, время, дата, цит, цитОт, времяНет: !время });
+    блок = []; };
+  for (let s of стр) {
+    if (/участник|сообщение|maskva\s*&|toshkent/i.test(s) && !СУМ.test(s.replace(/\d{1,2}:\d{2}/g, ''))) continue;
+    if (/^\d{1,2}:\d{2}\b/.test(s) && !СУМ.test(s.slice(5))) continue;                      // строка статуса телефона «19:26»
+    const д = s.match(/(^|\s)(\d{1,2})\s+(янв|фев|мар|апр|мая|май|июн|июл|авг|сен|окт|ноя|дек)[а-я]*\.?(\s|$)/i);
+    if (д) { if (блок.length && !кто(блок[блок.length - 1])) закрыть(null); дата = { д: +д[2], м: МЕС[д[3].toLowerCase()] }; s = s.replace(д[0], ' ').trim(); if (!s) continue; }
+    if (/^(сегодня|today|вчера|yesterday)$/i.test(s)) { закрыть(null); дата = /вчера|yesterday/i.test(s) ? 'вчера' : 'сегодня'; continue; }
+    s = s.replace(/\s*изменено\s*/i, ' ').trim();
+    // мусор слева (аватар): всё до имени или до суммы
+    const н = s.search(/(бахром|baxpom|qora|botir|benzima)|[+\-−–=]\s*\d|^[A-Za-zА-Яа-яЁё]{2,}[^+\-−–]*[+\-−–=]\s*\d/i); if (н > 0 && н < 12) s = s.slice(н);
+    if (кто(s)) { if (блок.length && блок.some(x => СУМ.test(x)) && !(блок.length >= 2 && кто(блок[блок.length - 1]))) закрыть(null); блок.push(s); continue; }
+    const т = s.split(' '), хв = т[т.length - 1];
+    if (т.length > 1 && времяли(хв)) { блок.push(т.slice(0, -1).join(' ')); закрыть(времяИз(хв)); continue; }
+    блок.push(s);
+  }
+  закрыть(null);
+  out.forEach((m, k) => { if (!m.ot && k) m.ot = out[k - 1].ot; });
+  return out;
+}
+const скрПодпись = t => String(t || '').split('\n')[0].replace(/[^\d]/g, '');
+function скрЗагрузитьТесс() {
+  if (ТЕСС) return ТЕСС;
+  const лог = m => { if (ГР_СКРП && ГР_СКРП.идёт && m.progress != null) { ГР_СКРП.шаг = (m.status || '') + ' ' + Math.round(m.progress * 100) + '%'; const э = $('скрШаг'); if (э) э.textContent = ГР_СКРП.шаг; } };
+  ТЕСС = new Promise((ok, нет) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+    sc.onload = async () => { try { const w1 = await Tesseract.createWorker(['rus', 'eng'], 1, { logger: лог }); await w1.setParameters({ tessedit_pageseg_mode: '4' });
+        const w2 = await Tesseract.createWorker('eng', 1); await w2.setParameters({ tessedit_pageseg_mode: '7', tessedit_char_whitelist: '0123456789:' }); ok({ w1, w2 }); } catch (e) { ТЕСС = null; нет(e); } };
+    sc.onerror = () => { ТЕСС = null; нет(new Error('нет интернета для распознавания')); }; document.head.appendChild(sc); });
+  return ТЕСС;
+}
+// подготовка: обрезать шапку/поле ввода/аватары (скрин телефона), увеличить ×2, светлый текст → тёмный на белом
+async function скрКартинка(f) {
+  const img = await new Promise((ok, нет) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => нет(new Error('не картинка')); i.src = URL.createObjectURL(f); });
+  const W = img.naturalWidth, H = img.naturalHeight, тел = H > W * 1.5;
+  const x0 = тел ? Math.round(W * 0.10) : 0, y0 = тел ? Math.round(H * 0.115) : 0, y1 = тел ? Math.round(H * 0.925) : H, k = W < 1400 ? 2 : 1;
+  const c = document.createElement('canvas'); c.width = (W - x0) * k; c.height = (y1 - y0) * k; const g = c.getContext('2d');
+  g.imageSmoothingQuality = 'high'; g.drawImage(img, x0, y0, W - x0, y1 - y0, 0, 0, c.width, c.height);
+  const d = g.getImageData(0, 0, c.width, c.height), p = d.data;
+  for (let i = 0; i < p.length; i += 4) { let v = 255 - Math.round(0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2]); if (v > 200) v = 255; p[i] = p[i + 1] = p[i + 2] = v; }
+  g.putImageData(d, 0, 0); return c;
+}
+async function скрПрочитать(f, w) {
+  const c = await скрКартинка(f), r = await w.w1.recognize(c, {}, { blocks: true, text: true }), out = [];
+  for (const b of r.data.blocks || []) { for (const pg of b.paragraphs) { for (const l of pg.lines) { const ws = l.words; let t = l.text.trim(); const last = ws[ws.length - 1];
+    if (ws.length >= 2 && last.text.length <= 8 && !/\d[.,]\d{3}/.test(last.text) && (/[\d:]/.test(last.text) || /[,.;„»›‚]/.test(last.text)) && (last.text.match(/[A-Za-zА-Яа-яЁё]/g) || []).length <= (/:/.test(last.text) ? 3 : 2)) {
+      const bb = last.bbox, pad = 6, cc = document.createElement('canvas'); cc.width = (bb.x1 - bb.x0 + 2 * pad) * 3; cc.height = (bb.y1 - bb.y0 + 2 * pad) * 3;
+      cc.getContext('2d').drawImage(c, bb.x0 - pad, bb.y0 - pad, bb.x1 - bb.x0 + 2 * pad, bb.y1 - bb.y0 + 2 * pad, 0, 0, cc.width, cc.height);
+      const q = (await w.w2.recognize(cc)).data.text.trim().replace(/[^\d:]/g, ''), м = q.match(/^(\d{1,2}):?(\d{2})$/);
+      if (м && +м[1] < 24 && +м[2] < 60) t = ws.slice(0, -1).map(x => x.text).join(' ') + ' ' + м[1].padStart(2, '0') + ':' + м[2]; }
+    out.push(t); } out.push(''); } }
+  return out.join('\n');
+}
+async function грСкрины(файлы) {
+  if (!файлы || !файлы.length) return;
+  const сег = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
+  ГР_СКРП = { идёт: true, n: файлы.length, шаг: 'загружаю распознавание (первый раз ~9 МБ)…', пункты: [], дата: сег }; грРис();
+  try { const w = await скрЗагрузитьТесс(), г0 = new Date().getFullYear(), мес0 = new Date().getMonth() + 1;
+    for (const f of файлы) { const txt = await скрПрочитать(f, w);
+      скрРазбор(txt).forEach(x => { let д = сег;
+        if (x.дата && typeof x.дата === 'object') д = (x.дата.м > мес0 ? г0 - 1 : г0) + '-' + String(x.дата.м).padStart(2, '0') + '-' + String(x.дата.д).padStart(2, '0');
+        else if (x.дата === 'вчера') д = new Date(Date.now() + 5 * 3600e3 - 864e5).toISOString().slice(0, 10);
+        const дубль = ГР_СКРП.пункты.some(y => y.ot === x.ot && y.tekst === x.tekst && y.время === x.время && y.д === д);   // один и тот же кусок на двух скринах
+        if (!дубль) ГР_СКРП.пункты.push(Object.assign(x, { д, датаЕсть: !!x.дата, вкл: !!x.ot && x.ot !== 'Benzima' })); }); }
+    // скрины перекрываются: сообщение без даты (над первой плашкой дня), которое есть на другом скрине с датой, — убрать
+    const ключ = x => x.ot + '|' + скрПодпись(x.tekst) + '|' + x.время;
+    ГР_СКРП.пункты = ГР_СКРП.пункты.filter((x, k, a) => x.датаЕсть || !a.some((y, j) => j !== k && y.датаЕсть && ключ(y) === ключ(x)));
+    // то же сообщение, где время не прочиталось, а на другом скрине прочиталось
+    ГР_СКРП.пункты = ГР_СКРП.пункты.filter((x, k, a) => x.время || !a.some((y, j) => j !== k && y.время && y.ot === x.ot && y.д === x.д && скрПодпись(y.tekst) === скрПодпись(x.tekst) && (y.цит || '') === (x.цит || '')));
+    ГР_СКРП.пункты.forEach(x => { if (!x.датаЕсть) x.датаСомн = true; });
+    ГР_СКРП.пункты.sort((a, b) => (a.д + (a.время || '99')).localeCompare(b.д + (b.время || '99')));
+    ГР_СКРП.пункты.forEach(x => { if (!x.время) x.времяСомн = true; });
+    ГР_СКРП.идёт = false;
+  } catch (e) { ГР_СКРП = { ошибка: String(e.message || e) }; }
+  грРис();
+}
+function скрПанель() {
+  const п = ГР_СКРП; if (!п) return '';
+  if (п.ошибка) return `<div class="pred2">✗ Скриншот не прочитался: ${esc(п.ошибка)} <span class="lbtn" onclick="ГР_СКРП=null;грРис()">закрыть</span></div>`;
+  if (п.идёт) return `<div class="card hint" style="font-size:14px">📷 Читаю ${п.n} скрин… <span class="mu" id="скрШаг">${esc(п.шаг || '')}</span></div>`;
+  const опц = (v) => [['Бахром ака Москва', 'Москва'], ['Qora Botir', 'Ташкент'], ['u', 'Стамбул']].map(([a, b]) => `<option value="${a}" ${v === a ? 'selected' : ''}>${b}</option>`).join('');
+  return `<div class="card skrP" style="border-color:var(--acc)"><div class="top"><b>📷 Со скриншота · проверь суммы</b><span class="mu">&nbsp;· ${п.пункты.length} сообщ.</span></div>
+    <div class="mu" style="margin:4px 0 8px">Цифры на скрине иногда читаются с ошибкой — сверь сумму и время с телефоном. Снятая галочка — не брать.</div>
+    ${п.пункты.map((x, k) => `<div class="chkg" style="margin-top:8px;${x.вкл ? '' : 'opacity:.55'}">
+      <div style="display:flex;gap:8px;align-items:center"><input type="checkbox" ${x.вкл ? 'checked' : ''} onchange="ГР_СКРП.пункты[${k}].вкл=this.checked;грРис()" style="width:22px;height:22px">
+        <select onchange="ГР_СКРП.пункты[${k}].ot=this.value" style="flex:1">${опц(x.ot)}</select>
+        <input type="time" value="${x.время || ''}" onchange="ГР_СКРП.пункты[${k}].время=this.value;ГР_СКРП.пункты[${k}].времяСомн=false" style="width:120px;flex:none;${x.времяСомн ? 'border-color:var(--bad)' : ''}"></div>
+      <input type="date" value="${x.д}" onchange="ГР_СКРП.пункты[${k}].д=this.value;ГР_СКРП.пункты[${k}].датаСомн=false;грРис()" style="margin-top:6px;padding:6px 8px;font-size:13px;${x.датаСомн ? 'border-color:var(--bad)' : ''}">${x.датаСомн ? '<div class="r" style="font-size:12px">дня не видно на скрине — проверь дату</div>' : ''}
+      ${x.цит ? `<div class="mu" style="font-size:12px;margin-top:4px">↪ ответ на «${esc(x.цит)}»</div>` : ''}
+      <textarea rows="${Math.max(1, x.tekst.split('\n').length)}" onchange="ГР_СКРП.пункты[${k}].tekst=this.value" style="margin-top:6px;font-family:ui-monospace,monospace">${esc(x.tekst)}</textarea>
+      ${x.времяСомн ? '<div class="r" style="font-size:12px">время не прочиталось — впиши по скрину</div>' : ''}</div>`).join('')}
+    <div class="acts" style="margin-top:10px"><button class="btn" onclick="скрВРазбор()">В разбор · ${п.пункты.filter(x => x.вкл).length}</button><button class="btn sec" onclick="ГР_СКРП=null;грРис()">Отмена</button></div></div>`;
+}
+function скрВРазбор() {
+  const п = ГР_СКРП, новые = [];
+  const безВр = п.пункты.filter(x => x.вкл && !x.время).length; if (безВр) return тост('Впиши время у ' + безВр + ' сообщ. (подсвечено красным)', true);
+  п.пункты.filter(x => x.вкл && x.время && x.tekst.trim()).sort((a, b) => (a.д + a.время).localeCompare(b.д + b.время)).forEach((x, k) => {
+    const at = new Date((x.д || п.дата) + 'T' + x.время + ':00+05:00').toISOString();
+    const id = -(Date.now() % 1e9) * 100 - k;
+    let reply = null;
+    if (x.цит) { const пд = скрПодпись(x.цит); const все = ГР_СП.filter(c => !c.скрин).map(c => ({ id: c.id, ot: c.ot, tekst: c.tekst, at: c.at })).concat(ГР_СКР, новые);
+      const занятые = new Set(новые.map(m => m.reply).filter(Boolean).concat(ГР_СП.filter(c => c.reply).map(c => c.reply)));   // на одну заявку отвечают один раз
+      const канд = все.filter(m => пд && скрПодпись(m.tekst) === пд && (!x.цитОт || m.ot === x.цитОт) && new Date(m.at) <= new Date(at)).sort((a, b) => new Date(b.at) - new Date(a.at));
+      const к = канд.find(m => !занятые.has(m.id)) || канд[0]; if (к) reply = к.id; }
+    новые.push({ id, at, ot: x.ot, tekst: x.tekst.trim(), reply });
+  });
+  ГР_СКР = ГР_СКР.concat(новые); скрСохр(); ГР_СКРП = null; ГР_Ф = 'delo'; грРазобрать(); грРис();
+  тост('В разборе: ' + новые.length + ' со скриншота');
+}
+function скрУбрать(id) { ГР_СКР = ГР_СКР.filter(m => m.id !== id); скрСохр(); грРазобрать(); грРис(); }
+
 function грНовый(c) { const n = (ГР_ИМ[c.id] != null ? ГР_ИМ[c.id] : c.пред.имя.имя).trim().toLowerCase(); return !ГРС.scheta.some(s => s.vid === 'chelovek' && s.name.toLowerCase() === n); }
 function грЧек(c) {
   const в = c.пред.варианты[ГР_ВАР[c.id] || 0]; if (!в) return '';
@@ -2704,11 +2894,18 @@ async function грЗаписатьОдно(c) {
   const в = c.пред.варианты[ГР_ВАР[c.id] || 0]; let r;
   if (в.ждёт) return { ошибка: 'Сначала запиши заявку, на которую это ответ' };
   if (в.выдал) r = await rpc('vydal', Object.assign({ p_token: ТОК, p_at: c.at }, в.выдал));
-  else { const p = грСИменем(c, в); r = await rpc('zapis', { p_token: ТОК, p: Object.assign({}, p, { at: в.пара ? (ГР_СП.find(x => x.id === в.пара) || c).at : c.at, req: 'grp:' + c.id, note: p.note || c.tekst.replace(/\n/g, ' ') }) }); }
+  else if (в.выдалДоп) { const д = в.выдалДоп;                      // 2.1.4: закрыть заявку и сразу вписать фактический курс (оплата + расход)
+    r = await rpc('vydal', { p_token: ТОК, p_at: c.at, p_id: д.p_id, p_iz: д.p_iz, p_kuda: д.p_kuda, p_summa: д.p_summa });
+    if (r && r.ok && Math.abs(д.всего - д.p_summa) > 0.5) { const п2 = await rpc('pravka', { p_token: ТОК, p_id: r.id, p: { note: 'оплатил по №' + д.p_id + ' · ' + c.tekst.replace(/\n/g, ' '), stroki: [{ schet: д.p_iz, summa: д.p_summa, kurs: д.kurs0 }, { schet: д.p_kuda, summa: -д.всего, kurs: д.kurs }] } });
+      if (!п2 || !п2.ok) return { ошибка: 'Заявка закрыта №' + r.id + ', но курс с расходом не вписался: ' + ((п2 && п2.error) || '') }; } }
+  else { const p = грСИменем(c, в); r = await rpc('zapis', { p_token: ТОК, p: Object.assign({}, p, { at: в.пара ? (ГР_СП.find(x => x.id === в.пара) || c).at : c.at, req: c.скрин ? 'scr:' + c.ot.slice(0, 3) + ':' + c.at + ':' + скрПодпись(c.tekst) : 'grp:' + c.id, note: p.note || c.tekst.replace(/\n/g, ' ') }) }); }
   if (!r || !r.ok) return { ошибка: (r && r.error) || 'Не записано' };
   const итогИмя = ГР_ИМ[c.id] || (c.пред.имя && c.пред.имя.имя);
   if (c.пред.имя && c.пред.имя.кл && итогИмя && (c.пред.имя.новое || ГР_ИМ[c.id])) await rpc('gr_imya', { p_token: ТОК, p_psevdonim: c.пред.имя.кл, p_schet: итогИмя });
-  const l = await грСвязатьПары([{ msg: c.id, zapisi: [r.id] }].concat(в.пара ? [{ msg: в.пара, zapisi: [r.id] }] : [])); return l ? { id: r.id } : { ошибка: 'записано, но не связалось' };
+  if (c.скрин) { ГР_СКР = ГР_СКР.filter(m => m.id !== c.id && m.id !== в.пара); скрСохр(); return { id: r.id }; }   // 2.1.4: свяжется при сверке выгрузкой
+  const пары = [{ msg: c.id, zapisi: [r.id] }].concat(в.пара && в.пара > 0 ? [{ msg: в.пара, zapisi: [r.id] }] : []);
+  if (в.пара && в.пара < 0) { ГР_СКР = ГР_СКР.filter(m => m.id !== в.пара); скрСохр(); }
+  const l = await грСвязатьПары(пары); return l ? { id: r.id } : { ошибка: 'записано, но не связалось' };
 }
 async function грЗаписать(id) { const c = ГР_СП.find(x => x.id === id), r = await грЗаписатьОдно(c); if (r.ошибка) return тост(r.ошибка, true); тост('✓ Записано №' + r.id + ' · ' + грВремя(c.at) + ' · ушло в «Сверено»'); await загрузить(); выгрузка(true); }
 async function грЗаписатьЯсные() {
@@ -2788,9 +2985,9 @@ const _пересчёт20 = пересчёт;
   чекЛента();
   const об = чекОбъём(р.stroki), пр = Number(р.pribyl) || 0; let доп = '';
   // курс безубыточности: рубли Москвы уходят — сравнить с их ценой по ФИФО
-  const руб = р.stroki.find(s => s.kurs && s.summa < 0 && вал(s.schet) === 'RUB' && !s.val), K = СВОД && СВОД.rubli && СВОД.rubli.kurs;
-  if (руб && K) { const d = Math.abs(руб.summa) / K - Math.abs(руб.summa) / руб.kurs;
-    доп += `<div class="chk"><span>Рубли Москвы стоят нам <b>${ф(K, 2)}</b> за $ · отдаёшь по ${ф(руб.kurs, 2)}</span><b class="n ${d >= 0 ? 'p' : 'r'}">${фз(d, 2)} $</b></div><div class="mu">курс выше ${ф(K, 2)} — в минус, ниже — в плюс</div>`; }
+  const руб = р.stroki.find(s => s.kurs && s.summa < 0 && вал(s.schet) === 'RUB' && !s.val), K = ФИФО_К;   // 2.1.4: цена рублей по ФИФО
+  if (руб && K) { const q = Math.abs(руб.summa), стоили = q / K, получим = q / руб.kurs, d = получим - стоили;
+    доп += `<div class="chk"><span>Взяли по <b>${ф(K, 2)}</b> · отдаёшь по <b>${ф(руб.kurs, 2)}</b></span><b class="n ${d >= 0 ? 'p' : 'r'}">${фз(d, 2)} $</b></div><div class="mu">${ф(q)} ₽ стоили ${ф(стоили, 2)} $ → получим ${ф(получим, 2)} $ · отдавать дороже ${ф(K, 2)} — в минус</div>`; }
   // похоже на продолжение сделки: та же сумма за последние 2 дня
   const кан = ЧЕК_Л.з.filter(z => { const o = чекОбъём((z.stroki || []).filter(s => s.vid === 'kassa')); return об > 0 && o > 0 && Math.abs(o - об) / об < 0.03 && (Math.abs(чекПриб(z)) >= 0.01 || Math.abs(пр) >= 0.01); })
                     .sort((a, b) => new Date(b.at) - new Date(a.at))[0];
@@ -3127,6 +3324,131 @@ function ммПересчёт() { const к = ммСчитать();
       for (const p of сп) { const r = await rpc('mm_zapis', { p_token: ТОК, p }); if (!r || !r.ok) return тост((r && r.error) || 'Не записано', true); }
       тост('✓ Пересчёт сохранён'); закрытьПравку(); мояМосква(); });
 }
+
+// ===== 2.1.4 · КНОПКИ ЗАПИСИ: 3 главные (Москва) / 2 (Ташкент) + выбор под кнопкой + «Другое» =====
+const ПГР = {
+  moskva: [
+    { т: 'Олдим ₽', п: 'клиент дал рубли', заг: 'Выдать доллары', в: [['oldim_t', 'в Ташкенте'], ['oldim_s', 'в Стамбуле'], ['oldim', 'на счёт']] },
+    { т: 'Бердим ₽', п: 'отдали рубли', в: [['berdim', '']] },
+    { т: 'Доллары', п: '$ Москвы', заг: 'Что сделали', в: [['oldim_usd', 'взяли $'], ['berdim_usd', 'отдали $'], ['kupili', 'купили $'], ['prodali', 'продали $']] }],
+  tashkent: [
+    { т: 'Взял $', п: 'клиент принёс', заг: 'Куда', в: [['vzyal', 'на счёт'], ['vzyal_m', 'выдать в Москве']] },
+    { т: 'Отдал $', п: 'выдали доллары', в: [['otdal', '']] }]
+};
+const ДРУГОЕ_П = { moskva: 'перевод, КЛ→КЛ, карта, прибыль/расход', tashkent: 'перевод, КЛ→КЛ, долги, прибыль/расход' };
+ПРЕСЕТ = '';                                                   // при открытии — всегда главный вариант
+const _пресетыРис14 = пресетыРис;
+пресетыРис = function () {
+  const гр = ПГР[ОТДЕЛ];
+  if (!гр) { $('fAct').classList.remove('pgm'); return _пресетыРис14(); }
+  const сп = ПРЕСЕТЫ[ОТДЕЛ], box = $('fAct');
+  if (!сп || !пишетКасса()) { box.classList.add('hide'); $('tOtdel').classList.remove('pres', 'pres-zaim'); return; }
+  const есть = n => !n || кассы().some(k => k.name === n);
+  const видно = сп.filter(п => есть(п.к) && есть(п.куда) && есть(п.тк)), ид = new Set(видно.map(п => п.id));
+  const группы = гр.map(g => Object.assign({}, g, { в: g.в.filter(([i]) => ид.has(i)) })).filter(g => g.в.length);
+  if (!ид.has(ПРЕСЕТ)) ПРЕСЕТ = группы[0] ? группы[0].в[0][0] : (видно[0] ? видно[0].id : '');
+  box.classList.remove('hide'); box.classList.add('pgm');
+  const рис = () => {
+    const тек = группы.find(g => g.в.some(([i]) => i === ПРЕСЕТ));
+    box.innerHTML = `<div class="pgr" style="--n:${группы.length}">${группы.map((g, k) => `<button data-g="${k}" class="${g === тек ? 'on' : ''}">${esc(g.т)}<i>${esc(g.п)}</i></button>`).join('')}</div>`
+      + (ид.has('drugoe') ? `<button class="more ${ПРЕСЕТ === 'drugoe' ? 'on' : ''}" data-p="drugoe">Другое · ${esc(ДРУГОЕ_П[ОТДЕЛ] || '')} ${ПРЕСЕТ === 'drugoe' ? '▴' : '▾'}</button>` : '')
+      + (тек && тек.в.length > 1 ? `<div class="psub"><label>${esc(тек.заг || '')}</label><div class="seg sm">${тек.в.map(([i, t]) => `<button data-p="${i}" class="${i === ПРЕСЕТ ? 'on' : ''}">${esc(t)}</button>`).join('')}</div></div>` : '');
+    box.querySelectorAll('button[data-g]').forEach(b => b.onclick = () => { ПРЕСЕТ = группы[+b.dataset.g].в[0][0]; рис(); пресетПрим(); отм(); });
+    box.querySelectorAll('button[data-p]').forEach(b => b.onclick = () => { ПРЕСЕТ = b.dataset.p; рис(); пресетПрим(); отм(); });
+    $('btnPrR').classList.toggle('hide', !(д_('zp', 'pribyl') && ПРЕСЕТ === 'drugoe'));
+  };
+  const отм = () => box.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.p ? b.dataset.p === ПРЕСЕТ : группы[+b.dataset.g].в.some(([i]) => i === ПРЕСЕТ)));
+  рис(); пресетПрим(true); отм();
+};
+const _очистить14 = очистить;
+очистить = function () { _очистить14(); ПРЕСЕТ = ''; };           // после записи и смены кассы — снова главный вариант
+
+// ===== 2.1.4 · КУРС РУБЛЕЙ ПО ФИФО: для подсказки перед записью и плашки Москвы =====
+var ФИФО_К = 0;
+async function фифоК() {
+  if (!(АДМИН || д_('ot', 'pribyl'))) return;
+  const r = await rpc('pribyl_po_kursu', { p_token: ТОК, p_kurs: null, p_na: null });
+  if (!r || !r.ok || !r.raschet || !(+r.raschet.kurs_fifo > 0)) return;
+  const было = ФИФО_К; ФИФО_К = +r.raschet.kurs_fifo;
+  if (было !== ФИФО_К && ОТДЕЛ === 'moskva') { try { рубПлашка(); } catch (e) {} }
+}
+const _загрузить14 = загрузить;
+загрузить = async function () { const x = await _загрузить14.apply(this, arguments); фифоК(); return x; };
+setTimeout(() => { try { if (ТОК) фифоК(); } catch (e) {} }, 1500);   // первый вход шёл ещё через старую загрузку
+
+// ===== 2.1.4 · ОТЧЁТ: Прибыль · Баланс · Люди · Группа (Выгрузка, Сверка, «как в группе» — внутри Группы) =====
+const ОГР = ['vyg', 'dni', 'gruppa'];
+if (!чт('b9_v214', '')) { ОСЕГ = 'pribyl'; пш('b9_oseg', 'pribyl'); пш('b9_v214', '1'); }
+const _отчёт14 = отчёт;
+отчёт = function () {
+  if (ОСЕГ === 'grp') { ОСЕГ = чт('b9_ogr', 'vyg'); пш('b9_oseg', ОСЕГ); }
+  const кнГ = $('oSeg').querySelector('[data-o=grp]'), видГ = ОГР.filter(o => !$('oSeg').querySelector(`[data-o=${o}]`).classList.contains('hide'));
+  кнГ.classList.toggle('hide', !видГ.length);
+  if (ОГР.includes(ОСЕГ) && !видГ.includes(ОСЕГ) && видГ.length) ОСЕГ = видГ[0];
+  const x = _отчёт14.apply(this, arguments);
+  const вГр = ОГР.includes(ОСЕГ);
+  кнГ.classList.toggle('on', вГр);
+  $('oGrSeg').classList.toggle('hide', !вГр);
+  $('oGrSeg').querySelectorAll('button').forEach(b => { b.classList.toggle('hide', !видГ.includes(b.dataset.o)); b.classList.toggle('on', b.dataset.o === ОСЕГ); });
+  return x;
+};
+$('oGrSeg').querySelectorAll('button').forEach(b => b.onclick = () => { ОСЕГ = b.dataset.o; пш('b9_ogr', ОСЕГ); пш('b9_oseg', ОСЕГ); отчёт(); });
+
+// ===== 2.1.4 · ПРИБЫЛЬ ПО ДНЯМ: сегодня · вчера · неделя · месяц, столбики, тап — что было за день =====
+let ПДНИ = {};
+const ПД_ТЕГ = { kurs: ['курс', ''], usluga: ['услуга', 'u'], rashod: ['расход', 'x'] };
+const пдИт = x => x ? x.к + x.у + x.р : 0;
+const пдЧасти = x => `курс ${фз(x ? x.к : 0, 0)} · услуги ${фз(x ? x.у : 0, 0)}${x && Math.abs(x.р) >= 0.5 ? ' · расход ' + фз(x.р, 0) : ''}`;
+async function прибДни() {
+  const box = $('oDniP'); if (!box) return;
+  const сег = мскДень(Date.now()), дн = k => мскДень(Date.now() - k * 864e5), мес = сег.slice(0, 8) + '01';
+  let от = [мес, дн(13)].sort()[0]; if (от < НАЧАЛО) от = НАЧАЛО;
+  if (!box.innerHTML) box.innerHTML = '<div class="mu" style="padding:10px 0">Считаю прибыль по дням…</div>';
+  const [r, рс] = await Promise.all([rpc('svod', { p_token: ТОК, p_ot: от, p_do: сег }), rpc('rashod_schet', { p_token: ТОК, p_ot: от, p_do: сег })]);
+  if (!r || !r.ok || !r.pribyl) { box.innerHTML = ''; return; }
+  const Д = {}, д = k => Д[k] = Д[k] || { к: 0, у: 0, р: 0, з: [] };
+  r.pribyl.zapisi.forEach(z => { const x = д(мскДень(z.at)), v = +z.summa, ист = z.istochnik === 'kurs' ? 'kurs' : v < 0 ? 'rashod' : 'usluga';
+    if (ист === 'kurs') x.к += v; else x.у += v; x.з.push({ id: z.id, at: z.at, v, ист, имя: z.kto_im || z.note || (z.kassy ? z.kassy.replace(/Касса /g, '') : '') || '№' + z.id, мета: z.kassy ? z.kassy.replace(/Касса /g, '') : '' }); });
+  (рс && рс.ok ? рс.zapisi : []).forEach(z => { const x = д(мскДень(z.at)), v = +z.usd; x.р += v;
+    x.з.push({ id: z.id, at: z.at, v, ист: 'rashod', имя: z.note || 'Расход', мета: z.val === 'RUB' ? фз(z.summa, 0).replace(/^[+−-]/, '') + ' ₽' : '«Расход»' }); });
+  ПДНИ = Д;
+  const сум = (a, b) => Object.keys(Д).filter(k => k >= a && k <= b).reduce((s, k) => s + пдИт(Д[k]), 0);
+  const плитка = (подп, v, низ, ден) => `<div class="pdT ${ден === сег ? 'on' : ''}" ${ден ? `onclick="прибДень('${ден}')"` : ''}><div class="k">${подп}</div><div class="v ${v >= 0 ? 'p' : 'r'}">${фз(v, 0)} $</div><div class="s">${низ}</div></div>`;
+  const дни14 = Array.from({ length: 14 }, (_, i) => дн(13 - i)), макс = Math.max(1, ...дни14.map(k => Math.abs(пдИт(Д[k]))));
+  const столб = дни14.map(k => { const v = пдИт(Д[k]); return `<div class="pdC" onclick="прибДень('${k}')"><div class="pdV ${v < 0 ? 'r' : ''} ${k === сег ? 'on' : ''}" style="height:${Math.max(2, Math.round(Math.abs(v) / макс * 86))}px"></div><span>${+k.slice(8)}</span></div>`; }).join('');
+  const сп = Object.keys(Д).filter(k => Math.abs(пдИт(Д[k])) >= 0.5 || Д[k].з.length).sort().reverse();
+  const ДН = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'], дНед = k => ДН[new Date(k + 'T12:00:00Z').getUTCDay()];
+  box.innerHTML = `<div class="pdG">
+      ${плитка('Сегодня · ' + деньРус(сег), пдИт(Д[сег]), пдЧасти(Д[сег]), сег)}
+      ${плитка('Вчера · ' + деньРус(дн(1)), пдИт(Д[дн(1)]), пдЧасти(Д[дн(1)]), дн(1))}
+      ${плитка('Неделя', сум(дн(6), сег), '7 дней · с ' + деньРус(дн(6)))}
+      ${плитка('Месяц', сум(мес, сег), 'с 1-го числа')}</div>
+    <div class="card"><b>14 дней</b> <span class="mu">· тап по столбику — что было за день</span><div class="pdB">${столб}</div></div>
+    <div class="card"><b>По дням</b> <span class="mu">· тап — записи дня</span>${сп.map(k => { const x = Д[k], v = пдИт(x);
+      return `<div class="pdD" onclick="прибДень('${k}')"><div class="top"><b>${деньРус(k)} <span class="mu">${дНед(k)}</span></b><b class="n ${v >= 0 ? 'p' : 'r'}">${фз(v, 0)} $</b></div>
+        <div class="pdP"><span>курс <b class="${x.к >= 0 ? 'p' : 'r'}">${фз(x.к, 0)}</b></span><span>услуги <b class="${x.у >= 0 ? 'p' : 'r'}">${фз(x.у, 0)}</b></span><span>расход <b class="${x.р < 0 ? 'r' : ''}">${фз(x.р, 0)}</b></span></div></div>`; }).join('') || '<div class="mu" style="padding:8px 0">пока пусто</div>'}</div>
+    <div class="mu" style="margin:6px 0 2px">Курс — прибыль, когда рубли ушли дороже, чем пришли (по ФИФО). Услуги — проценты и суммы с клиента; в минус — заплатили мы.</div>`;
+}
+async function прибДень(k) {
+  const x = ПДНИ[k] || { к: 0, у: 0, р: 0, з: [] }, v = пдИт(x);
+  $('mPr').classList.add('on');
+  const шапка = `<div class="pdT on" style="cursor:default"><div class="k">${деньРус(k)}</div><div class="v ${v >= 0 ? 'p' : 'r'}">${фз(v, 2)} $</div><div class="s">${пдЧасти(x)}</div></div>`;
+  const список = () => x.з.slice().sort((a, b) => new Date(a.at) - new Date(b.at)).map(z => { const т = ПД_ТЕГ[z.ист] || ПД_ТЕГ.usluga;
+    return `<div class="row" style="cursor:pointer;align-items:flex-start" onclick="правка(${z.id})"><span>${esc(z.имя)}<span class="pdTag ${т[1]}">${т[0]}</span><div class="mu">№${z.id} · ${мскВремя(z.at)}${z.мета ? ' · ' + esc(z.мета) : ''}</div></span><b class="n ${z.v >= 0 ? 'p' : 'r'}">${фз(z.v, 2)} $</b></div>`; }).join('') || '<div class="mu" style="padding:8px 0">записей с прибылью нет</div>';
+  const рис = руб => { if (!$('pdM')) return; $('pdM').innerHTML = шапка + (руб || '') + `<div class="card"><b>Записи</b> <span class="mu">· тап — открыть</span>${список()}</div>`; };
+  $('mPrS').innerHTML = `<div id="pdM"></div><button class="btn sec" onclick="закрытьПравку()">Закрыть</button>`;
+  рис('<div class="mu" style="padding:8px 0">Считаю рубли за день…</div>');
+  const л = await rpc('lenta', { p_token: ТОК, p_ot: k, p_do: k, p_otdel: 'moskva', p_otmenennye: false });
+  let вз = 0, взU = 0, от = 0, отU = 0;
+  (л && л.ok ? л.zapisi : []).forEach(z => { const руб = (z.stroki || []).filter(s => s.vid === 'kassa' && s.val === 'RUB');
+    if (руб.length > 1 && руб.some(s => s.summa > 0) && руб.some(s => s.summa < 0)) return;      // перевод наличные ⇄ карта — не сделка
+    руб.filter(s => s.kurs).forEach(s => { if (s.summa > 0) { вз += +s.summa; взU += s.summa / s.kurs; } else { от -= +s.summa; отU -= s.summa / s.kurs; } }); });
+  const ср1 = взU ? вз / взU : 0, ср2 = отU ? от / отU : 0;
+  рис(вз || от ? `<div class="card"><b>Рубли Москвы за день</b><div class="pdR"><div><span class="mu">взяли</span><b>${ф(вз)} ₽</b><span class="mu">${ср1 ? 'ср. ' + ф(ср1, 2) : ''}</span></div><div><span class="mu">отдали</span><b>${ф(от)} ₽</b><span class="mu">${ср2 ? 'ср. ' + ф(ср2, 2) : ''}</span></div></div>
+    ${ср1 && ср2 ? `<div class="mu" style="margin-top:6px">взяли по ${ф(ср1, 2)}, отдали по ${ф(ср2, 2)} · разница <b class="${ср1 >= ср2 ? 'p' : 'r'}">${фз(ср1 - ср2, 2)} ₽ на $ (${фз((ср1 - ср2) / ср1 * 100, 1)} %)</b></div>` : ''}</div>` : '');
+}
+const _прибыль14 = прибыль;
+прибыль = async function () { прибДни(); return _прибыль14.apply(this, arguments); };
 
 $('btnPoisk').innerHTML = ЛУПА; $('btnPoisk').onclick = поискОкно;
 </script>
