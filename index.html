@@ -85,6 +85,9 @@ select.ks{background:var(--c2);color:var(--t);border:1px solid var(--l);border-r
 .pdV{width:100%;border-radius:4px 4px 0 0;background:var(--ok);opacity:.55}.pdV.on{opacity:1}.pdV.r{background:var(--bad)}.pdC span{font-size:9px;color:var(--m);margin-top:3px}
 .pdD{padding:9px 0;border-bottom:1px solid var(--l);cursor:pointer}.pdD:last-child{border:0}.pdD .top{display:flex;justify-content:space-between;font-size:15px}
 .pdP{display:flex;gap:12px;font-size:11.5px;color:var(--m);margin-top:3px}.pdR{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pdR div{background:var(--c2);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:2px}
+.bzC{border-color:var(--acc)}.bzC .top{display:flex;justify-content:space-between;align-items:baseline}.bzC .k{color:var(--b)}
+.bzK{display:grid;grid-template-columns:48px 1fr 48px;gap:6px;margin:4px 0 6px}.bzK .btn{margin:0;padding:0;font-size:20px}.bzK input{text-align:center;font-size:20px;font-weight:800;border-color:var(--b)}
+.bzI{display:flex;justify-content:space-between;align-items:center;margin-top:6px;background:rgba(167,139,250,.12);border-radius:10px;padding:11px 10px;font-weight:800;font-size:16px}.bzI b{font-size:22px;color:var(--acc)}
 .pdTag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:6px;background:rgba(54,208,125,.12);color:var(--ok);margin-left:6px;font-weight:700}.pdTag.u{background:rgba(74,158,255,.12);color:var(--b)}.pdTag.x{background:rgba(255,107,107,.12);color:var(--bad)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2a2f3a;border:1px solid var(--l);border-radius:12px;padding:10px 14px;opacity:0;transition:.18s;pointer-events:none;z-index:30;max-width:92%;text-align:center}
 .toast.on{opacity:1}.toast.bad{background:#3a1d20;color:#ffc2c2}
@@ -277,7 +280,7 @@ details.card summary{cursor:pointer;list-style:none}
 
   <!-- ОТЧЁТ -->
   <div id="tOtchet" class="hide">
-    <div class="seg sm" id="oSeg" style="margin-top:0"><button data-o="pribyl">Прибыль</button><button data-o="sost" class="on">Баланс</button><button data-o="lyudi">Люди</button><button data-o="grp">Группа</button><button data-o="gruppa" class="oX">Как в группе</button><button data-o="dni" class="oX">Сверка</button><button data-o="vyg" class="oX">Выгрузка</button></div>
+    <div class="seg sm" id="oSeg" style="margin-top:0"><button data-o="sost" class="on">Баланс</button><button data-o="pribyl">Прибыль</button><button data-o="lyudi">Люди</button><button data-o="grp">Группа</button><button data-o="gruppa" class="oX">Как в группе</button><button data-o="dni" class="oX">Сверка</button><button data-o="vyg" class="oX">Выгрузка</button></div>
     <div class="seg sm hide" id="oGrSeg"><button data-o="vyg">Выгрузка · скрины</button><button data-o="dni">Сверка по дням</button><button data-o="gruppa">Отчёт как в группе</button></div>
     <div id="oProv"></div>
     <div id="oSost"></div>
@@ -316,7 +319,7 @@ details.card summary{cursor:pointer;list-style:none}
 
 <script>
 'use strict';
-const ВЕРСИЯ = '2.1.4';
+const ВЕРСИЯ = '2.1.5';
 const SB = 'https://lyxxbonoycdsulralmfg.supabase.co';
 const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx5eHhib25veWNkc3VscmFsbWZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgxNzcyNTAsImV4cCI6MjEwMzc1MzI1MH0.bHKwEj7z94RKlPGGFGn6vB6W3Nlu99-psz9wvFefRis';
 const $ = id => document.getElementById(id);
@@ -1625,7 +1628,7 @@ async function отчёт() {
     const мскР = r.kassy.filter(k => k.otdel === 'moskva' && k.val === 'RUB'), прочие = r.kassy.filter(k => !мскР.includes(k));
     const кассыОтч = [...прочие.map(касса)];
     if (мскР.length) { const руб = мскР.reduce((a, k) => a + k.summa, 0), usd = мскР.reduce((a, k) => a + k.usd, 0);
-      кассыОтч.unshift({ ид: null, имя: '🏦 Москва · рубли', под: фз(руб).replace(/^\+/, '') + ' ₽ · касса + карта + не занесено' + (r.rubli && r.rubli.kurs ? ' · по ' + ф(r.rubli.kurs, 2) : ''), usd, руб }); }
+      кассыОтч.unshift({ ид: null, имя: '🏦 Москва · рубли', под: фз(руб).replace(/^\+/, '') + ' ₽ · касса + карта + не занесено' + (ФИФО_К ? ' · по ФИФО ' + ф(ФИФО_К, 2) + ' ≈ ' + ф(руб / ФИФО_К) + ' $' : ''), usd, руб }); }
     const людиБР = r.lyudi.filter(x => x.osnova.toLowerCase() !== 'расход'), рсхВ = r.lyudi.filter(x => x.osnova.toLowerCase() === 'расход').reduce((a, x) => a + x.usd, 0);
     const нам = [...кассыОтч.filter(k => k.usd > 0.004), ...людиБР.filter(x => x.usd < -0.004).sort((a, b) => a.usd - b.usd).map(чел)];
     const мы = [...людиБР.filter(x => x.usd > 0.004).map(чел), ...кассыОтч.filter(k => k.usd < -0.004)];
@@ -3378,7 +3381,7 @@ setTimeout(() => { try { if (ТОК) фифоК(); } catch (e) {} }, 1500);   //
 
 // ===== 2.1.4 · ОТЧЁТ: Прибыль · Баланс · Люди · Группа (Выгрузка, Сверка, «как в группе» — внутри Группы) =====
 const ОГР = ['vyg', 'dni', 'gruppa'];
-if (!чт('b9_v214', '')) { ОСЕГ = 'pribyl'; пш('b9_oseg', 'pribyl'); пш('b9_v214', '1'); }
+if (!чт('b9_v215', '')) { ОСЕГ = 'sost'; пш('b9_oseg', 'sost'); пш('b9_v215', '1'); }   // 2.1.5: первым — Баланс с Итогом
 const _отчёт14 = отчёт;
 отчёт = function () {
   if (ОСЕГ === 'grp') { ОСЕГ = чт('b9_ogr', 'vyg'); пш('b9_oseg', ОСЕГ); }
@@ -3402,14 +3405,15 @@ const пдЧасти = x => `курс ${фз(x ? x.к : 0, 0)} · услуги $
 async function прибДни() {
   const box = $('oDniP'); if (!box) return;
   const сег = мскДень(Date.now()), дн = k => мскДень(Date.now() - k * 864e5), мес = сег.slice(0, 8) + '01';
-  let от = [мес, дн(13)].sort()[0]; if (от < НАЧАЛО) от = НАЧАЛО;
+  const гр = ГРАНИЦА || БЗ_ГР, грД = мскДень(гр), после = z => new Date(z.at) > new Date(гр);   // считаем только после среза
+  let от = [грД, дн(13)].sort()[0]; if (от < НАЧАЛО) от = НАЧАЛО;
   if (!box.innerHTML) box.innerHTML = '<div class="mu" style="padding:10px 0">Считаю прибыль по дням…</div>';
   const [r, рс] = await Promise.all([rpc('svod', { p_token: ТОК, p_ot: от, p_do: сег }), rpc('rashod_schet', { p_token: ТОК, p_ot: от, p_do: сег })]);
   if (!r || !r.ok || !r.pribyl) { box.innerHTML = ''; return; }
   const Д = {}, д = k => Д[k] = Д[k] || { к: 0, у: 0, р: 0, з: [] };
-  r.pribyl.zapisi.forEach(z => { const x = д(мскДень(z.at)), v = +z.summa, ист = z.istochnik === 'kurs' ? 'kurs' : v < 0 ? 'rashod' : 'usluga';
+  r.pribyl.zapisi.filter(после).forEach(z => { const x = д(мскДень(z.at)), v = +z.summa, ист = z.istochnik === 'kurs' ? 'kurs' : v < 0 ? 'rashod' : 'usluga';
     if (ист === 'kurs') x.к += v; else x.у += v; x.з.push({ id: z.id, at: z.at, v, ист, имя: z.kto_im || z.note || (z.kassy ? z.kassy.replace(/Касса /g, '') : '') || '№' + z.id, мета: z.kassy ? z.kassy.replace(/Касса /g, '') : '' }); });
-  (рс && рс.ok ? рс.zapisi : []).forEach(z => { const x = д(мскДень(z.at)), v = +z.usd; x.р += v;
+  (рс && рс.ok ? рс.zapisi : []).filter(после).forEach(z => { const x = д(мскДень(z.at)), v = +z.usd; x.р += v;
     x.з.push({ id: z.id, at: z.at, v, ист: 'rashod', имя: z.note || 'Расход', мета: z.val === 'RUB' ? фз(z.summa, 0).replace(/^[+−-]/, '') + ' ₽' : '«Расход»' }); });
   ПДНИ = Д;
   const сум = (a, b) => Object.keys(Д).filter(k => k >= a && k <= b).reduce((s, k) => s + пдИт(Д[k]), 0);
@@ -3422,7 +3426,7 @@ async function прибДни() {
       ${плитка('Сегодня · ' + деньРус(сег), пдИт(Д[сег]), пдЧасти(Д[сег]), сег)}
       ${плитка('Вчера · ' + деньРус(дн(1)), пдИт(Д[дн(1)]), пдЧасти(Д[дн(1)]), дн(1))}
       ${плитка('Неделя', сум(дн(6), сег), '7 дней · с ' + деньРус(дн(6)))}
-      ${плитка('Месяц', сум(мес, сег), 'с 1-го числа')}</div>
+      ${плитка('С ' + деньРус(грД) + ' · ' + мскВремя(гр), сум(грД, сег), 'от среза')}</div>
     <div class="card"><b>14 дней</b> <span class="mu">· тап по столбику — что было за день</span><div class="pdB">${столб}</div></div>
     <div class="card"><b>По дням</b> <span class="mu">· тап — записи дня</span>${сп.map(k => { const x = Д[k], v = пдИт(x);
       return `<div class="pdD" onclick="прибДень('${k}')"><div class="top"><b>${деньРус(k)} <span class="mu">${дНед(k)}</span></b><b class="n ${v >= 0 ? 'p' : 'r'}">${фз(v, 0)} $</b></div>
@@ -3449,6 +3453,63 @@ async function прибДень(k) {
 }
 const _прибыль14 = прибыль;
 прибыль = async function () { прибДни(); return _прибыль14.apply(this, arguments); };
+
+// ===== 2.1.4 · БАЛАНС: «Итог как у Бензимы» — свой курс Москвы, итог сразу; итог на срез 12.11 и что заработали после =====
+const БЗ_ГР = '2026-11-12T20:20:59+05:00', БЗ_БАЗА_К = 86.3;     // срез и курс из отчёта Бензимы 12.11 (Itog 19.743)
+let БЗ = null;
+const бзЧ = v => ф(Math.round(Math.abs(v))).replace(/[\s  ]/g, '.');
+function бзСтроки(ос, K) {
+  const кас = n => ос.filter(x => x.vid === 'kassa' && x.schet === n).reduce((a, x) => a + Number(x.summa), 0);
+  const руб = ос.filter(x => x.vid === 'kassa' && x.val === 'RUB').reduce((a, x) => a + Number(x.summa), 0);
+  const стр = [], доб = (имя, v, т, под) => { if (Math.abs(v) >= 0.5) стр.push({ имя, v, т, под }); };
+  const т = кас('Касса Ташкент'), мд = кас('Касса Москва $');
+  доб('Tosh Astatka', т, `Tosh Astatka : ${бзЧ(т)} $ ${т >= 0 ? '+' : '-'} da`);
+  доб('Maskva Astatka', руб / K, `Maskva Astatka ${руб >= 0 ? '+' : '-'} ${бзЧ(руб)} ₽ ${руб >= 0 ? '+' : '-'} да sk ÷ ${String(K).replace(',', '.')} = ${бзЧ(руб / K)}`, `${бзЧ(руб)} ₽ ÷ <b class="k">${ф(K, 2).replace(/,00$/, '')}</b>`);
+  доб('Maskva Astatka $', мд, `Maskva Astatka : ${бзЧ(мд)} $ ${мд >= 0 ? '+' : '-'} da`);
+  ос.filter(x => x.vid === 'kassa' && x.val !== 'RUB' && !['Касса Ташкент', 'Касса Москва $'].includes(x.schet)).forEach(x => доб(кИмя(x.schet), +x.usd, `${кИмя(x.schet)} : ${бзЧ(x.usd)} $ ${x.usd >= 0 ? '+' : '-'} da`));
+  const люди = {}; ос.filter(x => x.vid === 'chelovek' && !/^(баланс|расход)$/i.test(основа(x.schet))).forEach(x => { const n = основа(x.schet); люди[n] = (люди[n] || 0) + (x.val === 'RUB' ? Number(x.summa) / K : Number(x.usd)); });
+  Object.entries(люди).sort((a, b) => a[1] - b[1]).forEach(([n, v]) => доб(`${n} ${v < 0 ? 'olishimiz' : 'berishimiz'}`, -v, `${n} ${v < 0 ? 'olishimiz' : 'berishimiz'} : ${бзЧ(v)}`));
+  const бал = ос.filter(x => x.vid === 'chelovek' && /^баланс$/i.test(x.schet)).reduce((a, x) => a + Number(x.usd), 0);
+  const итог = стр.reduce((a, x) => a + x.v, 0) - бал;
+  return { стр, бал, итог, руб };
+}
+async function бзЗагрузить() {
+  const box = $('oBz'); if (!box) return;
+  const гр = БЗ_ГР, сейчас = new Date().toISOString();                // итог на 12.11 — всегда этот момент, срезы его не сдвигают
+  let [a, b] = await Promise.all([rpc('itog_ostatki', { p_token: ТОК, p_na: сейчас }), rpc('itog_ostatki', { p_token: ТОК, p_na: new Date(гр).toISOString() })]);
+  if (!a || !a.ok || !b || !b.ok) {                                   // правка 16 ещё не прогнана — как раньше, только админ
+    [a, b] = await Promise.all([rpc('srez_chek', { p_token: ТОК, p_kurs: БЗ_БАЗА_К, p_na: сейчас }), rpc('srez_chek', { p_token: ТОК, p_kurs: БЗ_БАЗА_К, p_na: new Date(гр).toISOString() })]);
+    if (!a || !a.ok || !b || !b.ok) { box.innerHTML = ''; return; }
+  }
+  БЗ = { ос: a.ostatki || [], база: бзСтроки(b.ostatki || [], БЗ_БАЗА_К).итог, гр, на: сейчас };
+  const K0 = +чт('b9_bzk', '') || (ФИФО_К ? Math.round(ФИФО_К * 10) / 10 : БЗ_БАЗА_К);
+  box.innerHTML = `<div class="card bzC"><div class="top"><b>Итог</b><span class="mu">на ${деньРус(мскДень(сейчас))} · ${мскВремя(сейчас)}</span></div>
+    <label>Курс Москвы, ₽ за $ <span class="mu">— впиши свой</span></label>
+    <div class="bzK"><button class="btn sec" data-d="-0.1">−</button><input id="bzK" inputmode="decimal" value="${String(K0).replace('.', ',')}"><button class="btn sec" data-d="0.1">+</button></div>
+    <div id="bzS"></div></div>
+    <div class="pdG"><div class="pdT" style="cursor:default"><div class="k">${деньРус(мскДень(гр))} · ${мскВремя(гр)} · курс ${String(БЗ_БАЗА_К).replace('.', ',')}</div><div class="v">${ф(Math.round(БЗ.база))} $</div><div class="s">итог на срез</div></div>
+    <div class="pdT on" style="cursor:default"><div class="k">заработали после ${деньРус(мскДень(гр))}</div><div class="v" id="bzP"></div><div class="s" id="bzPs"></div></div></div>
+    <button class="btn sec" id="bzKop" style="margin-top:8px">📋 Копировать как в группе</button>`;
+  box.querySelectorAll('.bzK button').forEach(b => b.onclick = () => { const v = число($('bzK').value) || БЗ_БАЗА_К; $('bzK').value = String(Math.round((v + +b.dataset.d) * 10) / 10).replace('.', ','); бзРис(); });
+  $('bzK').oninput = бзРис; бзРис();
+}
+function бзРис() {
+  if (!БЗ || !$('bzS')) return; const K = число($('bzK').value); if (!K || K < 20) { $('bzS').innerHTML = '<div class="mu" style="padding:8px 0">впиши курс</div>'; return; }
+  пш('b9_bzk', String(K));
+  const р = бзСтроки(БЗ.ос, K), посл = р.итог - БЗ.база;
+  $('bzS').innerHTML = р.стр.map(x => `<div class="row" style="align-items:flex-start"><span>${esc(x.имя)}${x.под ? `<div class="mu">${x.под}</div>` : ''}</span><b class="n ${x.v >= 0 ? 'p' : 'r'}">${фз(x.v, 0)} $</b></div>`).join('')
+    + `<div class="row"><span>Balans</span><b class="n r">${фз(-р.бал, 0)} $</b></div><div class="bzI"><span>Itog + −</span><b>${ф(Math.round(р.итог))} $</b></div>`;
+  $('bzP').className = 'v ' + (посл >= 0 ? 'p' : 'r'); $('bzP').textContent = фз(посл, 0) + ' $'; $('bzPs').textContent = ф(Math.round(р.итог)) + ' − ' + ф(Math.round(БЗ.база));
+  const т = р.стр.map(x => x.т).concat([`Balans : ${бзЧ(р.бал)}`, `Itog + - = ${бзЧ(р.итог)}`]).join('\n\n');
+  $('bzKop').onclick = () => копироватьТ(т);
+}
+const _отчёт14б = отчёт;
+отчёт = function () {
+  const x = _отчёт14б.apply(this, arguments);
+  if (ОСЕГ === 'sost') { let b = $('oBz'); if (!b) { b = document.createElement('div'); b.id = 'oBz'; $('oSost').parentNode.insertBefore(b, $('oSost')); } b.classList.remove('hide'); бзЗагрузить(); }
+  else if ($('oBz')) $('oBz').classList.add('hide');
+  return x;
+};
 
 $('btnPoisk').innerHTML = ЛУПА; $('btnPoisk').onclick = поискОкно;
 </script>
